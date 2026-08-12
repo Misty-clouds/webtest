@@ -1,0 +1,18 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    restart: unless-stopped
+    # No `ports:` mapping — deliberately. Docker writes iptables rules that are
+    # evaluated before ufw's, so a published port would be reachable from the
+    # internet, bypassing Caddy and TLS. `clouds deploy` rejects any service
+    # that publishes one. Caddy reaches this container over chq-apps instead.
+    networks:
+      - chq-apps
+
+networks:
+  chq-apps:
+    external: true

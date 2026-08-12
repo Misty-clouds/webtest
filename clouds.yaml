@@ -1,0 +1,16 @@
+# Deployment manifest read by the `clouds` CLI on the server.
+#
+# `project` is the deployment identity: it becomes the compose project name and
+# the Caddy route id (clouds_web-test_web), and must equal the directory name
+# this repo is cloned into under /home/deploy.
+project: web-test
+
+compose:
+  file: docker-compose.yml
+
+# Each key must match a service in docker-compose.yml. `hostname` is the public
+# name Caddy routes to this container; `health` is the path Caddy checks.
+services:
+  web:
+    hostname: web-test.chq.cloudstech.org
+    health: /api/health
